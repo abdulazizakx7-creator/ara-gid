@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ara Gid — Koinot, Ziyoratgohlar va 20 Mashhur Muzey</title>
+  <link href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">Ara Gid</div>
+    <div class="right-controls">
+      <div class="quick-places">
+        <button type="button" data-place="Makka (Al-Masjid al-Haram)" data-wiki="Mecca" data-lat="21.4225" data-lng="39.8262">Makka</button>
+        <button type="button" data-place="Madina (Al-Masjid an-Nabawi)" data-wiki="Medina" data-lat="24.4672" data-lng="39.6111">Madina</button>
+        <button type="button" data-place="Qutayba ibn Muslim ziyoratgohi (Andijon)" data-wiki="Qutayba ibn Muslim" data-lat="40.7303" data-lng="72.6104">Qutayba ibn Muslim (Andijon)</button>
+        <button type="button" data-place="Luvr muzeyi (Parij, Fransiya)" data-wiki="Louvre" data-lat="48.8606" data-lng="2.3376">Luvr muzeyi</button>
+      </div>
+
+      <form id="rightPlaceSearchForm" class="right-search-form" autocomplete="off">
+        <input type="text" id="rightPlaceSearchInput" class="right-search-input" placeholder="Joy yoki muzey qidiring..." />
+        <button type="submit" class="right-search-btn">Qidirish</button>
+        <div id="rightSearchDropdown" class="right-search-dropdown"></div>
+      </form>
+
+      <button id="gidRectBtn" class="gid-rect-btn" type="button">GID</button>
+    </div>
+  </header>
+
+  <main id="globeMap"></main>
+
+  <div id="clickRedDot" class="click-red-dot" aria-hidden="true"></div>
+
+  <section id="gidModal" class="gid-modal" aria-hidden="true">
+    <div class="gid-modal-head">
+      <div>
+        <h2 id="gidPlaceTitle">Tanlangan joy</h2>
+        <p id="gidPlaceMeta" class="gid-meta"></p>
+      </div>
+      <button id="closeGidModal" class="gid-close" type="button">×</button>
+    </div>
+
+    <div class="gid-body">
+      <div class="gid-photo-box">
+        <div class="gid-photo-label">Zamonaviy fotosuratlar</div>
+        <div id="gidPhotosGrid" class="gid-photos-grid">
+          <div class="photo-empty">Fotosurat yuklanmoqda...</div>
+        </div>
+      </div>
+
+      <div class="gid-analysis-box">
+        <div class="gid-section-title">Batafsil tarixiy-madaniy tahlil va AI savol-javob</div>
+        <div id="gidChatLog" class="gid-chat-log"></div>
+        <form id="gidAskForm" class="gid-ask-form">
+          <input id="gidAskInput" type="text" placeholder="Ushbu joy yoki muzey haqida savol bering..." required />
+          <button type="submit">Yuborish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
