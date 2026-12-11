@@ -7,6 +7,7 @@
   <link href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js"></script>
   <link rel="stylesheet" href="style.css" />
+<link rel="icon" type="image/png" href="./gid.png?v=1796758918"><link rel="shortcut icon" type="image/png" href="./gid.png?v=1796758918"><link rel="apple-touch-icon" href="./gid.png?v=1796758918">
 </head>
 <body>
   <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
@@ -64,5 +65,380 @@
   </section>
 
   <script src="app.js"></script>
+
+<link rel="stylesheet" href="./auth-gate.css">
+<script defer src="./auth-gate.js"></script>
+
+<link rel="stylesheet" href="./xalq-bbc.css">
+<script defer src="./xalq-bbc.js"></script>
+
+
+
+<!-- AraGid 16- Mini Sayyora Oyini -->
+<style>
+  #araKidBar {
+    position: fixed;
+    top: 74px;
+    left: 14px;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    #araKidBar {
+      top: 66px;
+      left: 12px;
+    }
+  }
+</style>
+
+<div id="araKidBar">
+  <button id="openKidZoneBtn" type="button" style="background:#16a34a;color:#fff;border:none;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);">
+    O'yinlar (16-)
+  </button>
+</div>
+
+<div id="araKidProfileModal" style="display:none !important;">
+  <div style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;max-width:400px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);">
+    <h3 style="margin:0 0 12px 0;font-size:16px;">Kirish ma'lumotlari</h3>
+    <label style="display:block;font-size:13px;margin-bottom:6px;color:#cbd5e1;">Yoshingiz:</label>
+    <input id="kidAgeInput" type="number" min="4" max="99" placeholder="Masalan: 12" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;margin-bottom:12px;">
+    <label style="display:block;font-size:13px;margin-bottom:6px;color:#cbd5e1;">Jinsingiz:</label>
+    <select id="kidGenderSelect" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;margin-bottom:14px;">
+      <option value="">Tanlang...</option>
+      <option value="erkak">O'g'il bola / Erkak</option>
+      <option value="ayol">Qiz bola / Ayol</option>
+    </select>
+    <div id="kidProfileErr" style="color:#f87171;font-size:12px;margin-bottom:10px;min-height:16px;"></div>
+    <button id="saveKidProfileBtn" type="button" style="width:100%;background:#2563eb;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;">Davom etish</button>
+  </div>
+</div>
+
+<div id="araKidModal" style="display:none;position:fixed;inset:0;z-index:2147482999;background:rgba(5,10,25,.85);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:14px;">
+  <div style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;max-width:600px;width:100%;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.6);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="./gid.png" alt="Gid" style="width:32px;height:32px;border-radius:50%;object-fit:cover;background:#fff;">
+        <strong>Yuguruvchi Gid — Quyosh, Oy va Sayyoralar</strong>
+      </div>
+      <button id="closeKidZoneBtn" type="button" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;">Yopish</button>
+    </div>
+
+    <canvas id="kidGameCanvas" width="560" height="240" style="width:100%;height:240px;background:#030712;border-radius:12px;border:1px solid #1e293b;display:block;cursor:pointer;"></canvas>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;">
+      <span>Ball: <strong id="kidScore">0</strong> <span id="plingBadge" style="margin-left:8px;color:#fde047;font-weight:700;"></span></span>
+      <button id="restartKidGameBtn" type="button" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:6px 12px;cursor:pointer;">Qayta boshlash</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.__araGidKidFinalInit) return;
+  window.__araGidKidFinalInit = true;
+
+  const kidBar = document.getElementById("araKidBar");
+  const openBtn = document.getElementById("openKidZoneBtn");
+  const closeBtn = document.getElementById("closeKidZoneBtn");
+  const modal = document.getElementById("araKidModal");
+  const profileModal = document.getElementById("araKidProfileModal");
+  const ageInput = document.getElementById("kidAgeInput");
+  const genderSelect = document.getElementById("kidGenderSelect");
+  const profileErr = document.getElementById("kidProfileErr");
+  const saveProfileBtn = document.getElementById("saveKidProfileBtn");
+  const canvas = document.getElementById("kidGameCanvas");
+  const scoreEl = document.getElementById("kidScore");
+  const plingBadge = document.getElementById("plingBadge");
+  const restartBtn = document.getElementById("restartKidGameBtn");
+  if (!kidBar || !openBtn || !modal || !canvas || !profileModal) return;
+
+  const gidImg = new Image();
+  gidImg.src = "./gid.png";
+
+  let audioCtx = null;
+  function playPlingSound() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(1318.5, now);
+      osc.frequency.exponentialRampToValueAtTime(1975.5, now + 0.08);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.36);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.37);
+      if (plingBadge) {
+        plingBadge.textContent = "PLING! +10";
+        setTimeout(() => { plingBadge.textContent = ""; }, 950);
+      }
+    } catch (_) {}
+  }
+
+  function readProfile() {
+    const ageVal = Number(localStorage.getItem("aragid_user_age") || "");
+    const genderVal = localStorage.getItem("aragid_user_gender") || "";
+    return { age: ageVal, gender: genderVal };
+  }
+
+  function applyProfileVisibility() {
+    const p = readProfile();
+    if (!p.age || !p.gender) {
+      kidBar.style.display = "none";
+      modal.style.display = "none";
+      profileModal.style.display = "flex";
+      return false;
+    }
+    profileModal.style.display = "none";
+    kidBar.style.display = p.age < 16 ? "flex" : "none";
+    if (p.age >= 16) modal.style.display = "none";
+    return p.age < 16;
+  }
+
+  saveProfileBtn.addEventListener("click", () => {
+    const age = Number(ageInput.value);
+    const gender = genderSelect.value;
+    if (!age || age < 4 || age > 99) {
+      profileErr.textContent = "Iltimos, to'g'ri yosh kiriting (4–99).";
+      return;
+    }
+    if (!gender) {
+      profileErr.textContent = "Iltimos, jinsni tanlang.";
+      return;
+    }
+    profileErr.textContent = "";
+    localStorage.setItem("aragid_user_age", String(age));
+    localStorage.setItem("aragid_user_gender", gender);
+    applyProfileVisibility();
+  });
+
+  const ctx = canvas.getContext("2d");
+  let animId = null;
+  let score = 0;
+  let runTick = 0;
+  let bgScroll = 0;
+  let gameOver = false;
+  const groundY = 178;
+  let runner = { x: 64, y: groundY, vy: 0, w: 38, h: 38, grounded: true };
+  let meteor = { x: 560, y: 186, w: 24, h: 28, speed: 8.4 };
+
+  function resetGame() {
+    score = 0;
+    runTick = 0;
+    bgScroll = 0;
+    gameOver = false;
+    runner = { x: 64, y: groundY, vy: 0, w: 38, h: 38, grounded: true };
+    meteor = { x: 560, y: 186, w: 24, h: 28, speed: 8.4 };
+    scoreEl.textContent = "0";
+    if (plingBadge) plingBadge.textContent = "";
+  }
+
+  function jump() {
+    if (!applyProfileVisibility()) return;
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    if (gameOver) {
+      resetGame();
+      return;
+    }
+    if (runner.grounded) {
+      runner.vy = -13;
+      runner.grounded = false;
+    }
+  }
+
+  function drawCloseUpSpaceScene() {
+    const sky = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    sky.addColorStop(0, "#040817");
+    sky.addColorStop(0.5, "#0a1638");
+    sky.addColorStop(1, "#180c2e");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // QUYOSH (krupniy plan)
+    const sunX = 95, sunY = 66;
+    const sunHalo = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 110);
+    sunHalo.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+    sunHalo.addColorStop(0.45, "rgba(249, 115, 22, 0.42)");
+    sunHalo.addColorStop(1, "rgba(249, 115, 22, 0)");
+    ctx.fillStyle = sunHalo;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, 110, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, 44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText("QUYOSH", sunX - 22, sunY + 4);
+
+    // SATURN (krupniy plan)
+    const satX = 275 - ((bgScroll * 0.14) % 120), satY = 74;
+    ctx.save();
+    ctx.translate(satX, satY);
+    ctx.rotate(-0.26);
+    ctx.strokeStyle = "rgba(253, 224, 71, 0.88)";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 56, 14, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath();
+    ctx.arc(satX, satY, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fef3c7";
+    ctx.font = "bold 10px sans-serif";
+    ctx.fillText("SATURN", satX - 20, satY + 3);
+
+    // OY (krupniy plan)
+    const moonX = 465 - ((bgScroll * 0.08) % 85), moonY = 64;
+    ctx.fillStyle = "#f1f5f9";
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, 36, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#94a3b8";
+    ctx.beginPath();
+    ctx.arc(moonX - 11, moonY - 7, 7, 0, Math.PI * 2);
+    ctx.arc(moonX + 10, moonY + 8, 6, 0, Math.PI * 2);
+    ctx.arc(moonX + 4, moonY - 13, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText("OY", moonX - 8, moonY + 4);
+
+    // MARS va YUPITER (krupniy plan)
+    const marsX = 185 - ((bgScroll * 0.2) % 110), marsY = 136;
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath();
+    ctx.arc(marsX, marsY, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fee2e2";
+    ctx.font = "bold 10px sans-serif";
+    ctx.fillText("MARS", marsX - 13, marsY + 3);
+
+    const jupX = 395 - ((bgScroll * 0.18) % 120), jupY = 138;
+    ctx.fillStyle = "#d97706";
+    ctx.beginPath();
+    ctx.arc(jupX, jupY, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fde68a";
+    ctx.fillRect(jupX - 22, jupY - 6, 44, 5);
+    ctx.fillRect(jupX - 20, jupY + 5, 40, 4);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 10px sans-serif";
+    ctx.fillText("YUPITER", jupX - 21, jupY + 3);
+
+    ctx.fillStyle = "#1e3a8a";
+    ctx.fillRect(0, 216, canvas.width, 24);
+    ctx.fillStyle = "#60a5fa";
+    ctx.fillRect(0, 216, canvas.width, 3);
+  }
+
+  function loop() {
+    drawCloseUpSpaceScene();
+    runner.vy += 0.9;
+    runner.y += runner.vy;
+    if (runner.y >= groundY) {
+      runner.y = groundY;
+      runner.vy = 0;
+      runner.grounded = true;
+    }
+
+    if (!gameOver) {
+      runTick += 2.6;
+      bgScroll += meteor.speed;
+      meteor.x -= meteor.speed;
+      if (meteor.x < -30) {
+        meteor.x = canvas.width + 45 + Math.random() * 120;
+        meteor.speed = Math.min(14, meteor.speed + 0.35);
+        score += 1;
+        scoreEl.textContent = String(score);
+        if (score > 0 && score % 10 === 0) playPlingSound();
+      }
+      if (runner.x + 30 > meteor.x && runner.x + 8 < meteor.x + meteor.w && runner.y + runner.h > meteor.y) {
+        gameOver = true;
+      }
+    }
+
+    const bobY = runner.grounded ? Math.sin(runTick * 0.5) * 5 : 0;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(runner.x + 19, runner.y + 19 + bobY, 19, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    if (gidImg.complete && gidImg.naturalWidth > 0) {
+      ctx.drawImage(gidImg, runner.x, runner.y + bobY, runner.w, runner.h);
+    } else {
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(runner.x, runner.y + bobY, runner.w, runner.h);
+    }
+    ctx.restore();
+
+    if (runner.grounded && !gameOver) {
+      const stepOffset = Math.sin(runTick * 0.72) * 10;
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(runner.x + 14, runner.y + 36);
+      ctx.lineTo(runner.x + 14 + stepOffset, 216);
+      ctx.moveTo(runner.x + 24, runner.y + 36);
+      ctx.lineTo(runner.x + 24 - stepOffset, 216);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath();
+    ctx.arc(meteor.x + meteor.w / 2, meteor.y + meteor.h / 2, meteor.w / 2 + 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (gameOver) {
+      ctx.fillStyle = "rgba(2, 6, 23, 0.76)";
+      ctx.fillRect(80, 82, 400, 54);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 16px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("To'qnashuv! Qayta o'ynash uchun bosing", canvas.width / 2, 115);
+      ctx.textAlign = "start";
+    }
+    animId = requestAnimationFrame(loop);
+  }
+
+  openBtn.addEventListener("click", () => {
+    if (!applyProfileVisibility()) return;
+    modal.style.display = "flex";
+    resetGame();
+    if (!animId) animId = requestAnimationFrame(loop);
+  });
+  closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+  });
+  restartBtn.addEventListener("click", resetGame);
+  canvas.addEventListener("click", jump);
+  document.addEventListener("keydown", (e) => {
+    if (modal.style.display === "flex" && e.code === "Space") { e.preventDefault(); jump(); }
+  });
+
+  applyProfileVisibility();
+})();
+</script>
+<!-- /AraGid 16- Mini Sayyora Oyini -->
+<!-- AraGid Footer Copyright -->
+<footer id="araGidCopyrightFooter" style="position:fixed;bottom:8px;right:12px;z-index:9990;background:rgba(15,23,42,0.82);color:#cbd5e1;border:1px solid rgba(148,163,184,0.25);border-radius:8px;padding:4px 10px;font-size:11px;pointer-events:auto;">
+  © 2026 Ara Gid — Abdulaziz Axmedov
+</footer>
+<!-- /AraGid Footer Copyright -->
+<script src="./ara-gid-dino-quiz.js"></script>
 </body>
 </html>
+
+

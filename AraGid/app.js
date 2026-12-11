@@ -1,4 +1,4 @@
-const PLACES_DATA = [
+﻿const PLACES_DATA = [
   // Ziyoratgohlar va muqaddas manzillar
   {
     name: "Makka (Al-Masjid al-Haram)",
@@ -6,7 +6,7 @@ const PLACES_DATA = [
     lat: 21.4225,
     lng: 39.8262,
     category: "Muqaddas shahar",
-    detail: "Makka — Arabiston yarimorolining g'arbiy qismida, Hijoz mintaqasida joylashgan qadimiy shahar va islom olamining eng muqaddas markazi. Markazida Ka'ba joylashgan Al-Masjid al-Haram majmuasi qad rostlagan. Tarixiy jihatdan shahar qadimgi savdo karvon yo'llari kesishmasida rivojlangan, VII asrda islom tarixining boshlanish maskani bo'lgan va bugungi kunda yil davomida millionlab ziyoratchilarni qabul qiluvchi yirik diniy-ma'rifiy hamda shaharsozlik markazi hisoblanadi."
+    detail: "Makka вЂ” Arabiston yarimorolining g'arbiy qismida, Hijoz mintaqasida joylashgan qadimiy shahar va islom olamining eng muqaddas markazi. Markazida Ka'ba joylashgan Al-Masjid al-Haram majmuasi qad rostlagan. Tarixiy jihatdan shahar qadimgi savdo karvon yo'llari kesishmasida rivojlangan, VII asrda islom tarixining boshlanish maskani bo'lgan va bugungi kunda yil davomida millionlab ziyoratchilarni qabul qiluvchi yirik diniy-ma'rifiy hamda shaharsozlik markazi hisoblanadi."
   },
   {
     name: "Madina (Al-Masjid an-Nabawi)",
@@ -14,7 +14,7 @@ const PLACES_DATA = [
     lat: 24.4672,
     lng: 39.6111,
     category: "Muqaddas shahar",
-    detail: "Madina — Arabiston yarimorolining g'arbida, unumdor voha hududida joylashgan tarixiy shahar. Islom tarixida hijratdan keyin davlat va madaniy hayot markaziga aylangan. Shahar markazida Payg'ambar masjidi (Al-Masjid an-Nabawi) va uning atrofidagi tarixiy masjidlar, qabriston va madaniy yodgorliklar jamlangan bo'lib, ziyorat va islom sivilizatsiyasi tarixini o'rganishda alohida o'rin tutadi."
+    detail: "Madina вЂ” Arabiston yarimorolining g'arbida, unumdor voha hududida joylashgan tarixiy shahar. Islom tarixida hijratdan keyin davlat va madaniy hayot markaziga aylangan. Shahar markazida Payg'ambar masjidi (Al-Masjid an-Nabawi) va uning atrofidagi tarixiy masjidlar, qabriston va madaniy yodgorliklar jamlangan bo'lib, ziyorat va islom sivilizatsiyasi tarixini o'rganishda alohida o'rin tutadi."
   },
   {
     name: "Qutayba ibn Muslim ziyoratgohi (Andijon)",
@@ -91,7 +91,7 @@ const PLACES_DATA = [
     detail: "XVI asr boshlarida Papa Yuliy II tashabbusi bilan shakllana boshlagan Vatikan muzeylari cherkov va jahon san'ati tarixidagi eng noyob kolleksiyalarni birlashtiradi. Kartalar galereyasi, Rafael xonalari va Sikstin kapellasi freskalari tashrif buyuruvchilar e'tiborini tortadi."
   },
   {
-    name: "Zamonaviy san'at muzeyi — MoMA (Nyu-York, AQSh)",
+    name: "Zamonaviy san'at muzeyi вЂ” MoMA (Nyu-York, AQSh)",
     wiki: "Museum of Modern Art",
     lat: 40.7614,
     lng: -73.9776,
@@ -148,14 +148,14 @@ const PLACES_DATA = [
   },
   {
     name: "Orse muzeyi (Parij, Fransiya)",
-    wiki: "Musée d'Orsay",
+    wiki: "MusГ©e d'Orsay",
     lat: 48.86,
     lng: 2.3266,
     category: "Jahon muzeyi (16/20)",
-    detail: "Sena daryosi bo'yidagi 1900-yilgi sobiq temir yo'l vokzali binosida joylashgan Orse muzeyi 1848–1914-yillar oralig'idagi G'arb san'atiga bag'ishlangan. Impressionizm va postimpressionizm ustalarining — Mone, Dega, Renuar, Sezann, Van Gog va Gogenning eng mashhur asarlari shu yerda saqlanadi."
+    detail: "Sena daryosi bo'yidagi 1900-yilgi sobiq temir yo'l vokzali binosida joylashgan Orse muzeyi 1848вЂ“1914-yillar oralig'idagi G'arb san'atiga bag'ishlangan. Impressionizm va postimpressionizm ustalarining вЂ” Mone, Dega, Renuar, Sezann, Van Gog va Gogenning eng mashhur asarlari shu yerda saqlanadi."
   },
   {
-    name: "Viktoriya va Albert muzeyi — V&A (London, Buyuk Britaniya)",
+    name: "Viktoriya va Albert muzeyi вЂ” V&A (London, Buyuk Britaniya)",
     wiki: "Victoria and Albert Museum",
     lat: 51.4966,
     lng: -0.1722,
@@ -171,8 +171,8 @@ const PLACES_DATA = [
     detail: "1997-yilda ochilgan Bilbao Guggenheim muzeyi me'mor Frenk Geri loyihalashtirgan titan qoplamali egri chiziqli binosi bilan XX asr oxiri me'morchiligining ramziga aylangan. Muzey zamonaviy haykaltaroshlik va installyatsiyalar markazi sifatida shahar iqtisodiy-madaniy yangilanishiga katta hissa qo'shgan."
   },
   {
-    name: "San-Paulu san'at muzeyi — MASP (San-Paulu, Braziliya)",
-    wiki: "São Paulo Museum of Art",
+    name: "San-Paulu san'at muzeyi вЂ” MASP (San-Paulu, Braziliya)",
+    wiki: "SГЈo Paulo Museum of Art",
     lat: -23.5614,
     lng: -46.6559,
     category: "Jahon muzeyi (19/20)",
@@ -323,7 +323,7 @@ function buildDetailedLocalAnalysis(placeObj) {
   const lat = Number(placeObj.lat).toFixed(4);
   const lng = Number(placeObj.lng).toFixed(4);
   const lines = [
-    placeObj.name + (placeObj.category ? " — " + placeObj.category : ""),
+    placeObj.name + (placeObj.category ? " вЂ” " + placeObj.category : ""),
     "Koordinatalar: " + lat + ", " + lng
   ];
   if (placeObj.detail) {
@@ -382,7 +382,7 @@ async function openGidModal() {
 
   if (titleEl) titleEl.textContent = currentSelection.name;
   if (metaEl) {
-    const cat = currentSelection.category ? (currentSelection.category + " • ") : "";
+    const cat = currentSelection.category ? (currentSelection.category + " вЂў ") : "";
     metaEl.textContent = cat + "Koordinata: " + Number(currentSelection.lat).toFixed(4) + ", " + Number(currentSelection.lng).toFixed(4);
   }
   if (chatLog) chatLog.innerHTML = "";
@@ -723,7 +723,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "Vatican Museums": {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Vatican_Museums",
-      note: "Vatikan muzeylari — Kartalar galereyasi, spiral zinapoya va zallar."
+      note: "Vatikan muzeylari вЂ” Kartalar galereyasi, spiral zinapoya va zallar."
     },
     "Museum of Modern Art": {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Museum_of_Modern_Art_(New_York_City)",
@@ -735,7 +735,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "Pergamon Museum": {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Pergamonmuseum",
-      note: "Pergamon muzeyi — Ishtar darvozasi va Pergamon mehrobi zallari."
+      note: "Pergamon muzeyi вЂ” Ishtar darvozasi va Pergamon mehrobi zallari."
     },
     "National Museum of China": {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_National_Museum_of_China",
@@ -753,7 +753,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Acropolis_Museum",
       note: "Akropol muzeyi Parfenon galereyasi va shisha polli zallari."
     },
-    "Musée d'Orsay": {
+    "MusГ©e d'Orsay": {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Mus%C3%A9e_d%27Orsay",
       note: "Orse muzeyi markaziy nefi, ulkan soati va impressionizm zallari."
     },
@@ -765,7 +765,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Guggenheim_Museum_Bilbao",
       note: "Bilbao Guggenheim muzeyi atriumi va zamonaviy installyatsiya zallari."
     },
-    "São Paulo Museum of Art": {
+    "SГЈo Paulo Museum of Art": {
       tourUrl: "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Museu_de_Arte_de_S%C3%A3o_Paulo",
       note: "MASP shaffof molbertli ko'rgazma zali."
     },
@@ -836,7 +836,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stage.classList.add("active");
 
     const sel = (typeof currentSelection !== "undefined" && currentSelection) ? currentSelection : { name: "Muzey", wiki: "" };
-    if (titleEl) titleEl.textContent = sel.name + " — Ichki zal ko'rinishi";
+    if (titleEl) titleEl.textContent = sel.name + " вЂ” Ichki zal ko'rinishi";
 
     const tourInfo = MUSEUM_TOURS[sel.wiki] || null;
     const fallbackSearchUrl = "https://artsandculture.google.com/search?q=" + encodeURIComponent(sel.name.split("(")[0].trim());
@@ -936,7 +936,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lb.id = "indoorLightbox";
       lb.className = "indoor-lightbox";
       lb.innerHTML =
-        '<button type="button" class="indoor-lightbox-close" id="indoorLightboxClose">Yopish ×</button>' +
+        '<button type="button" class="indoor-lightbox-close" id="indoorLightboxClose">Yopish Г—</button>' +
         '<img id="indoorLightboxImg" src="" alt="" />' +
         '<div id="indoorLightboxCap" class="indoor-lightbox-caption"></div>';
       document.body.appendChild(lb);
@@ -1233,7 +1233,7 @@ document.addEventListener("DOMContentLoaded", () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          place: mName + " — " + exName,
+          place: mName + " вЂ” " + exName,
           question: "Eksponat tavsifi: " + exInfo + "\n\nFoydalanuvchi savoli shu rasm/eksponat yuzasidan: " + question
         })
       });
@@ -1261,7 +1261,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputEl = document.getElementById("exhibitAiInput");
     if (!card || !titleEl || !textEl || !item) return;
 
-    titleEl.textContent = "#" + item.index + " • " + (item.cap || "Eksponat") + " — " + museumName;
+    titleEl.textContent = "#" + item.index + " вЂў " + (item.cap || "Eksponat") + " вЂ” " + museumName;
 
     let previewImg = document.getElementById("exhibitHdPreview");
     if (!previewImg) {
@@ -1277,7 +1277,7 @@ document.addEventListener("DOMContentLoaded", () => {
     textEl.textContent = item.info || "";
     if (logEl) {
       logEl.innerHTML = "";
-      appendExhibitBubble("ai", '"' + (item.cap || "Eksponat") + "\" asari yuzasidan savol bering — shu eksponat haqida AI tahlil beraman.");
+      appendExhibitBubble("ai", '"' + (item.cap || "Eksponat") + "\" asari yuzasidan savol bering вЂ” shu eksponat haqida AI tahlil beraman.");
     }
     card.classList.add("open");
     card.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1334,7 +1334,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.fillStyle = "#f8fafc";
     ctx.font = "bold 15px sans-serif";
-    ctx.fillText((museumName || "Muzey zali") + " — Turli yo'nalishdagi HD eksponatlar (Chapga/O'ngga yuring)", 18, 28);
+    ctx.fillText((museumName || "Muzey zali") + " вЂ” Turli yo'nalishdagi HD eksponatlar (Chapga/O'ngga yuring)", 18, 28);
 
     const cardW = Math.min(205, Math.max(145, Math.floor((w - 110) / 4) * zoomStep));
     const cardH = Math.floor(cardW * 0.74);
@@ -1396,13 +1396,13 @@ document.addEventListener("DOMContentLoaded", () => {
         '<canvas id="museumRoomCanvas" width="' + (logicalW * dpr) + '" height="' + (logicalH * dpr) + '"></canvas>' +
         '<div class="museum-3d-hud">' +
           '<div class="museum-3d-caption" id="museum3dCaption">' +
-            museumName + " — Turli yo'nalishdagi eksponatlar yuklandi. Rasmni bosing, HD ko'rinish va AI suhbat ochiladi." +
+            museumName + " вЂ” Turli yo'nalishdagi eksponatlar yuklandi. Rasmni bosing, HD ko'rinish va AI suhbat ochiladi." +
           '</div>' +
           '<div class="museum-3d-move-pad">' +
-            '<button type="button" data-step="left">◀ Chapga</button>' +
-            '<button type="button" data-step="right">O\'ngga ▶</button>' +
+            '<button type="button" data-step="left">в—Ђ Chapga</button>' +
+            '<button type="button" data-step="right">O\'ngga в–¶</button>' +
             '<button type="button" data-step="in">Yaqinlash +</button>' +
-            '<button type="button" data-step="out">Uzoqlash −</button>' +
+            '<button type="button" data-step="out">Uzoqlash в€’</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -1496,7 +1496,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       for (const box of roomState.hitBoxes) {
         if (px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h) {
-          if (captionEl) captionEl.textContent = "#" + box.item.index + " • " + (box.item.cap || museumName);
+          if (captionEl) captionEl.textContent = "#" + box.item.index + " вЂў " + (box.item.cap || museumName);
           showExhibitInfo(box.item, museumName);
           break;
         }
@@ -1522,7 +1522,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const bodyEl = document.getElementById("museumInsideBody");
       const titleEl = document.getElementById("museumInsideTitle");
       const sel = (typeof currentSelection !== "undefined" && currentSelection) ? currentSelection : { name: "Muzey zali", wiki: "" };
-      if (titleEl) titleEl.textContent = sel.name + " — Turli yo'nalishdagi HD Eksponatlar";
+      if (titleEl) titleEl.textContent = sel.name + " вЂ” Turli yo'nalishdagi HD Eksponatlar";
       if (bodyEl) {
         await renderExhibitsInsideRoom(bodyEl, sel);
       }
@@ -1560,7 +1560,7 @@ try {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      place: place + " — " + title,
+      place: place + " вЂ” " + title,
       question: "Ma'lumot: " + info + "\n\nSavol: " + question
     })
   });
@@ -1620,7 +1620,7 @@ function showSelectedPhotoInfo(item, placeName, baseDetail) {
 activeEx = {
   title: item.title,
   place: placeName,
-  info: baseDetail || (item.title + " — " + placeName + " ko'rinishi.")
+  info: baseDetail || (item.title + " вЂ” " + placeName + " ko'rinishi.")
 };
 const card = document.getElementById("exhibitDetailCard");
 const titleEl = document.getElementById("exhibitDetailTitle");
@@ -1628,7 +1628,7 @@ const textEl = document.getElementById("exhibitDetailText");
 const logEl = document.getElementById("exhibitAiLog");
 if (!card || !titleEl || !textEl) return;
 
-titleEl.textContent = item.title + " — " + placeName;
+titleEl.textContent = item.title + " вЂ” " + placeName;
 
 let prev = document.getElementById("exhibitHdPreview");
 if (!prev) {
@@ -1643,7 +1643,7 @@ prev.alt = item.title;
 textEl.textContent = activeEx.info;
 if (logEl) {
   logEl.innerHTML = "";
-  appendBubble("ai", '"' + item.title + "\" rasmi yuzasidan savol bering — shu obida/tasvir bo'yicha javob beraman.");
+  appendBubble("ai", '"' + item.title + "\" rasmi yuzasidan savol bering вЂ” shu obida/tasvir bo'yicha javob beraman.");
 }
 card.classList.add("open");
 card.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1744,7 +1744,7 @@ enterBtn.addEventListener("click", async (e) => {
   const bodyEl = document.getElementById("museumInsideBody");
   const titleEl = document.getElementById("museumInsideTitle");
   const sel = (typeof currentSelection !== "undefined" && currentSelection) ? currentSelection : { name: "Obida", wiki: "" };
-  if (titleEl) titleEl.textContent = sel.name + " — Ko'rinish va ma'lumot";
+  if (titleEl) titleEl.textContent = sel.name + " вЂ” Ko'rinish va ma'lumot";
   if (bodyEl) {
     await renderExteriorOnlyView(bodyEl, sel);
   }
@@ -1777,7 +1777,7 @@ setTimeout(bindExteriorButton, 250);
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          place: mName + " — " + exName,
+          place: mName + " вЂ” " + exName,
           question:
             "Faqat foydalanuvchi savoliga aniq va qisqa javob ber. Keraksiz umumiy shablon gap yozma.\n" +
             "Eksponat/rasm nomi: " + exName + "\n" +
@@ -1832,8 +1832,8 @@ setTimeout(bindExteriorButton, 250);
     const titleEl = document.getElementById("exhibitDetailTitle");
     const textEl = document.getElementById("exhibitDetailText");
     const headerTitle = (titleEl && titleEl.textContent) ? titleEl.textContent : "Eksponat";
-    const capPart = headerTitle.includes("•") ? headerTitle.split("•")[1].split("—")[0].trim() : headerTitle;
-    const museumPart = headerTitle.includes("—") ? headerTitle.split("—").pop().trim() : "Muzey";
+    const capPart = headerTitle.includes("вЂў") ? headerTitle.split("вЂў")[1].split("вЂ”")[0].trim() : headerTitle;
+    const museumPart = headerTitle.includes("вЂ”") ? headerTitle.split("вЂ”").pop().trim() : "Muzey";
 
     const reply = await window.__araSmartExhibitAnswer(q, {
       cap: capPart,
@@ -1858,7 +1858,7 @@ setTimeout(bindExteriorButton, 250);
 
   function extractArtistFromText(text) {
     const t = String(text || "");
-    const m = t.match(/\bby\s+([A-Z][A-Za-z\s.'’-]+?)(?:,|\s+called|\s+c\.|\s+-|\s+\(|$)/);
+    const m = t.match(/\bby\s+([A-Z][A-Za-z\s.'вЂ™-]+?)(?:,|\s+called|\s+c\.|\s+-|\s+\(|$)/);
     return m ? m[1].trim() : "";
   }
 
@@ -1867,16 +1867,16 @@ setTimeout(bindExteriorButton, 250);
     const textEl = document.getElementById("exhibitDetailText");
     const headerTitle = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : "";
 
-    // Format: "#1 • Sarlavha — Muzey nomi" yoki "Sarlavha — Muzey nomi"
+    // Format: "#1 вЂў Sarlavha вЂ” Muzey nomi" yoki "Sarlavha вЂ” Muzey nomi"
     let cap = headerTitle;
     let museum = "";
-    if (headerTitle.includes("—")) {
-      const idx = headerTitle.lastIndexOf("—");
+    if (headerTitle.includes("вЂ”")) {
+      const idx = headerTitle.lastIndexOf("вЂ”");
       museum = headerTitle.slice(idx + 1).trim();
       cap = headerTitle.slice(0, idx).trim();
     }
-    if (cap.includes("•")) {
-      cap = cap.split("•").slice(1).join("•").trim();
+    if (cap.includes("вЂў")) {
+      cap = cap.split("вЂў").slice(1).join("вЂў").trim();
     }
 
     const detail = (textEl && textEl.textContent) ? textEl.textContent.trim() : "";
@@ -2000,13 +2000,13 @@ const rawTitle = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() :
 
 let cap = rawTitle;
 let museum = "";
-if (rawTitle.includes("—")) {
-  const i = rawTitle.lastIndexOf("—");
+if (rawTitle.includes("вЂ”")) {
+  const i = rawTitle.lastIndexOf("вЂ”");
   museum = rawTitle.slice(i + 1).trim();
   cap = rawTitle.slice(0, i).trim();
 }
-if (cap.includes("•")) {
-  cap = cap.split("•").slice(1).join("•").trim();
+if (cap.includes("вЂў")) {
+  cap = cap.split("вЂў").slice(1).join("вЂў").trim();
 }
 
 const detail = (textEl && textEl.textContent) ? textEl.textContent.trim() : "";
@@ -2027,14 +2027,14 @@ const q = String(question || "").toLowerCase();
 
 if (q.includes("mual") || q.includes("kim") || q.includes("chiz") || q.includes("yarat")) {
   if (ctx.artist) {
-    return 'Ushbu rasm ("' + ctx.cap + '") muallifi — ' + ctx.artist + '.';
+    return 'Ushbu rasm ("' + ctx.cap + '") muallifi вЂ” ' + ctx.artist + '.';
   }
   return '"' + ctx.cap + '" (' + ctx.museum + ") tasvirida muallif nomi ko'rsatilmagan.";
 }
 
 if (q.includes("yil") || q.includes("qachon") || q.includes("vaqt") || q.includes("asr")) {
   if (ctx.year) {
-    return '"' + ctx.cap + '" asarida ko\'rsatilgan yil — ' + ctx.year + '-yil.';
+    return '"' + ctx.cap + '" asarida ko\'rsatilgan yil вЂ” ' + ctx.year + '-yil.';
   }
   return '"' + ctx.cap + '" (' + ctx.museum + ") bo'yicha aniq yaratilgan yil ko'rsatilmagan.";
 }
@@ -2073,7 +2073,7 @@ try {
       const textAns = String(ans).trim();
       // Agar AI javobi muallif so'ralganda "ko'rsatilmagan" desa, aniqlangan muallifni qo'yamiz
       if ((question.toLowerCase().includes("mual") || question.toLowerCase().includes("kim")) && ctx.artist && !textAns.toLowerCase().includes(ctx.artist.toLowerCase())) {
-        return 'Ushbu rasm ("' + ctx.cap + '") muallifi — ' + ctx.artist + '. ' + textAns;
+        return 'Ushbu rasm ("' + ctx.cap + '") muallifi вЂ” ' + ctx.artist + '. ' + textAns;
       }
       return textAns;
     }
@@ -2120,7 +2120,7 @@ log.scrollTop = log.scrollHeight;
 (function () {
 function findAuthor(str) {
 const s = String(str || "");
-const m = s.match(/\bby\s+([A-Z][A-Za-zÀ-ÖØ-öø-ÿ.'-]+(?:\s+[A-Z][A-Za-zÀ-ÖØ-öø-ÿ.'-]+){0,3})/);
+const m = s.match(/\bby\s+([A-Z][A-Za-zГЂ-Г–Г-Г¶Гё-Гї.'-]+(?:\s+[A-Z][A-Za-zГЂ-Г–Г-Г¶Гё-Гї.'-]+){0,3})/);
 return m ? m[1].trim() : "";
 }
 
@@ -2178,7 +2178,7 @@ let busy = false;
 
 function pickAuthor(sourceStr) {
 const s = String(sourceStr || "");
-const m = s.match(/\bby\s+([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ.'-]+(?:\s+[A-ZÀ-ÖØ-Þa-zÀ-ÖØ-öø-ÿ.'-]+){0,3})/);
+const m = s.match(/\bby\s+([A-ZГЂ-Г–Г-Гћ][A-Za-zГЂ-Г–Г-Г¶Гё-Гї.'-]+(?:\s+[A-ZГЂ-Г–Г-Гћa-zГЂ-Г–Г-Г¶Гё-Гї.'-]+){0,3})/);
 if (!m) return "";
 return m[1].replace(/\s+(?:State|Museum|Gallery|Oil|On|Canvas|c\.|ca\.)$/i, "").trim();
 }
@@ -2205,7 +2205,7 @@ if (ql.includes("yil") || ql.includes("qachon") || ql.includes("asr") || ql.incl
 }
 
 if (ql.includes("muzey") || ql.includes("qayer") || ql.includes("joy")) {
-  const mPart = titleText && titleText.includes("—") ? titleText.split("—").pop().trim() : "";
+  const mPart = titleText && titleText.includes("вЂ”") ? titleText.split("вЂ”").pop().trim() : "";
   if (mPart) return "Ushbu eksponat " + mPart + " bo'limida ko'rsatilgan.";
 }
 
@@ -2269,7 +2269,7 @@ if (btn) {
 let lock = false;
 
 function getAuthor(str) {
-const m = String(str || "").match(/\bby\s+([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ.'-]+(?:\s+[A-ZÀ-ÖØ-Þa-zÀ-ÖØ-öø-ÿ.'-]+){0,3})/);
+const m = String(str || "").match(/\bby\s+([A-ZГЂ-Г–Г-Гћ][A-Za-zГЂ-Г–Г-Г¶Гё-Гї.'-]+(?:\s+[A-ZГЂ-Г–Г-Гћa-zГЂ-Г–Г-Г¶Гё-Гї.'-]+){0,3})/);
 return m ? m[1].trim() : "";
 }
 
@@ -2280,7 +2280,7 @@ return m ? m[1] : "";
 
 function getMuseumName(titleText) {
 if (!titleText) return "Muzey";
-return titleText.includes("—") ? titleText.split("—").pop().trim() : titleText;
+return titleText.includes("вЂ”") ? titleText.split("вЂ”").pop().trim() : titleText;
 }
 
 function buildDistinctReply(q, titleText, infoText, logText) {
@@ -2359,7 +2359,7 @@ if (btn) onFormSubmit(e);
 (function () {
 function extractAuthor(text) {
 const s = String(text || "");
-const m1 = s.match(/\bby\s+([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ.'-]+(?:\s+[A-ZÀ-ÖØ-Þa-zÀ-ÖØ-öø-ÿ.'-]+){0,3})/);
+const m1 = s.match(/\bby\s+([A-ZГЂ-Г–Г-Гћ][A-Za-zГЂ-Г–Г-Г¶Гё-Гї.'-]+(?:\s+[A-ZГЂ-Г–Г-Гћa-zГЂ-Г–Г-Г¶Гё-Гї.'-]+){0,3})/);
 if (m1) return m1[1].trim();
 const m2 = s.match(/^(Rembrandt(?:\s+van\s+Rijn)?|Claude\s+Monet|Vincent\s+van\s+Gogh|Paul\s+Weber|Roelant\s+Savery|Leonardo\s+da\s+Vinci|Michelangelo|Raphael|Rubens)\b/i);
 return m2 ? m2[1].trim() : "";
@@ -2385,7 +2385,7 @@ const allText = [titleText, logText, infoText].filter(Boolean).join(" | ");
 
 const author = extractAuthor(allText);
 const year = extractYear(allText);
-const museum = titleText.includes("—") ? titleText.split("—").pop().trim() : "Muzey";
+const museum = titleText.includes("вЂ”") ? titleText.split("вЂ”").pop().trim() : "Muzey";
 
 if (ql.includes("yil") || ql.includes("qachon") || ql.includes("nechanchi") || ql.includes("asr") || ql.includes("sana")) {
   if (year) {
@@ -2517,7 +2517,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (statusEl) statusEl.textContent = "AI gid ovozda gapirmoqda...";
         };
         utter.onend = () => {
-          if (statusEl) statusEl.textContent = "Tayyor — mikrofonni bosib gapiring";
+          if (statusEl) statusEl.textContent = "Tayyor вЂ” mikrofonni bosib gapiring";
         };
         utter.onerror = (ev) => {
           if (statusEl) {
@@ -2538,11 +2538,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const textEl = document.getElementById("exhibitDetailText");
     const rawTitle = titleEl ? titleEl.textContent.trim() : "";
     const infoText = textEl ? textEl.textContent.trim() : "";
-    const museum = rawTitle.includes("—")
-      ? rawTitle.split("—").pop().trim()
+    const museum = rawTitle.includes("вЂ”")
+      ? rawTitle.split("вЂ”").pop().trim()
       : ((typeof currentSelection !== "undefined" && currentSelection && currentSelection.name) ? currentSelection.name : "Muzey");
-    const itemTitle = rawTitle.includes("—")
-      ? rawTitle.split("—")[0].replace(/^#\d+\s*•\s*/, "").trim()
+    const itemTitle = rawTitle.includes("вЂ”")
+      ? rawTitle.split("вЂ”")[0].replace(/^#\d+\s*вЂў\s*/, "").trim()
       : rawTitle;
     return { museum, itemTitle, infoText };
   }
@@ -2552,7 +2552,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const src = [ctx.itemTitle, ctx.infoText].filter(Boolean).join(" ");
 
     if (q.includes("mual") || q.includes("kim") || q.includes("chiz") || q.includes("yarat") || q.includes("rassom")) {
-      const m = src.match(/\bby\s+([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ.'-]+(?:\s+[A-ZÀ-ÖØ-Þa-zÀ-ÖØ-öø-ÿ.'-]+){0,3})/);
+      const m = src.match(/\bby\s+([A-ZГЂ-Г–Г-Гћ][A-Za-zГЂ-Г–Г-Г¶Гё-Гї.'-]+(?:\s+[A-ZГЂ-Г–Г-Гћa-zГЂ-Г–Г-Г¶Гё-Гї.'-]+){0,3})/);
       if (m) return "Bu asar muallifi " + m[1].trim() + ".";
       return "Bu tasvir nomida aniq muallif ko'rsatilmagan.";
     }
@@ -2618,27 +2618,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const micBtn = document.createElement("button");
     micBtn.type = "button";
-    micBtn.textContent = "🎤 Sayyoh bilan ovozli suhbat";
+    micBtn.textContent = "рџЋ¤ Sayyoh bilan ovozli suhbat";
     micBtn.style.cssText =
       "padding:8px 13px;border-radius:8px;border:none;cursor:pointer;font-weight:600;" +
       "background:#f59e0b;color:#0f172a;";
 
     const testBtn = document.createElement("button");
     testBtn.type = "button";
-    testBtn.textContent = "🔊 Ovozni sinash";
+    testBtn.textContent = "рџ”Љ Ovozni sinash";
     testBtn.style.cssText =
       "padding:8px 12px;border-radius:8px;border:1px solid rgba(251,191,36,0.5);" +
       "background:transparent;color:#fde68a;cursor:pointer;";
 
     const stopBtn = document.createElement("button");
     stopBtn.type = "button";
-    stopBtn.textContent = "⏹ To'xtatish";
+    stopBtn.textContent = "вЏ№ To'xtatish";
     stopBtn.style.cssText =
       "padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);" +
       "background:transparent;color:#f8fafc;cursor:pointer;";
 
     const status = document.createElement("span");
-    status.textContent = "Tayyor — mikrofonni bosing";
+    status.textContent = "Tayyor вЂ” mikrofonni bosing";
     status.style.cssText = "font-size:12px;color:#e2e8f0;";
 
     bar.appendChild(micBtn);
@@ -2658,21 +2658,21 @@ document.addEventListener("DOMContentLoaded", function () {
         if (rec && listening) rec.stop();
       } catch (_) {}
       listening = false;
-      micBtn.textContent = "🎤 Sayyoh bilan ovozli suhbat";
+      micBtn.textContent = "рџЋ¤ Sayyoh bilan ovozli suhbat";
       status.textContent = "To'xtatildi";
     });
 
     micBtn.addEventListener("click", () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        status.textContent = "Mikrofon API topilmadi — 'Ovozni sinash' orqali ovozni tekshiring";
+        status.textContent = "Mikrofon API topilmadi вЂ” 'Ovozni sinash' orqali ovozni tekshiring";
         return;
       }
 
       if (listening && rec) {
         try { rec.stop(); } catch (_) {}
         listening = false;
-        micBtn.textContent = "🎤 Sayyoh bilan ovozli suhbat";
+        micBtn.textContent = "рџЋ¤ Sayyoh bilan ovozli suhbat";
         return;
       }
 
@@ -2684,7 +2684,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       rec.onstart = () => {
         listening = true;
-        micBtn.textContent = "🎙️ Gapiring...";
+        micBtn.textContent = "рџЋ™пёЏ Gapiring...";
         status.textContent = "Sayyoh savolini eshityapman...";
       };
 
@@ -2701,7 +2701,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       rec.onend = () => {
         listening = false;
-        micBtn.textContent = "🎤 Sayyoh bilan ovozli suhbat";
+        micBtn.textContent = "рџЋ¤ Sayyoh bilan ovozli suhbat";
       };
 
       try {
@@ -2765,7 +2765,7 @@ if (preview) {
 
 const btn = document.getElementById("araPresentationToggleBtn");
 if (btn) {
-  btn.textContent = presActive ? "✕ Taqdimot rejimidan chiqish" : "🎬 Taqdimot rejimi";
+  btn.textContent = presActive ? "вњ• Taqdimot rejimidan chiqish" : "рџЋ¬ Taqdimot rejimi";
   btn.style.background = presActive ? "#ef4444" : "#10b981";
   btn.style.color = "#ffffff";
 }
@@ -2777,7 +2777,7 @@ if (document.getElementById("araPresentationToggleBtn")) return;
 const btn = document.createElement("button");
 btn.type = "button";
 btn.id = "araPresentationToggleBtn";
-btn.textContent = "🎬 Taqdimot rejimi";
+btn.textContent = "рџЋ¬ Taqdimot rejimi";
 btn.style.cssText =
   "position:fixed;right:16px;bottom:16px;z-index:9999;padding:9px 14px;" +
   "border-radius:10px;border:none;cursor:pointer;font-weight:600;font-size:13px;" +
@@ -2810,7 +2810,7 @@ let selectedMinutes = 30;
 function currentPlaceName() {
 const insideTitle = document.getElementById("museumInsideTitle");
 if (insideTitle && insideTitle.textContent.trim()) {
-  return insideTitle.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+  return insideTitle.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
 }
 if (typeof currentSelection !== "undefined" && currentSelection && currentSelection.name) {
   return String(currentSelection.name).trim();
@@ -2847,7 +2847,7 @@ function renderRouteBody(container, place, minutes) {
 const steps = buildRoutePlan(place, minutes);
 container.innerHTML =
   '<div style="font-size:13px;font-weight:700;color:#fde68a;margin-bottom:8px;">' +
-    place + " — " + minutes + " daqiqalik kuratorlik marshruti" +
+    place + " вЂ” " + minutes + " daqiqalik kuratorlik marshruti" +
   '</div>' +
   steps.map((s) =>
     '<div style="padding:8px 10px;margin-bottom:6px;border-radius:8px;background:rgba(30,41,59,0.75);border-left:3px solid #f59e0b;">' +
@@ -2871,7 +2871,7 @@ const header = document.createElement("div");
 header.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;";
 
 const title = document.createElement("span");
-title.textContent = "🧭 Kuratorlik marshruti";
+title.textContent = "рџ§­ Kuratorlik marshruti";
 title.style.cssText = "font-size:12px;font-weight:700;color:#fde68a;";
 
 const btnWrap = document.createElement("div");
@@ -2930,7 +2930,7 @@ const presets = [
 function getLeftSubject() {
 const insideTitle = document.getElementById("museumInsideTitle");
 if (insideTitle && insideTitle.textContent.trim()) {
-  return insideTitle.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+  return insideTitle.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
 }
 if (typeof currentSelection !== "undefined" && currentSelection && currentSelection.name) {
   return String(currentSelection.name).trim();
@@ -2956,7 +2956,7 @@ const rightKind = classifyKind(rightName);
 
 boxEl.innerHTML =
   '<div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:6px;">' +
-    leftName + " ↔ " + rightName +
+    leftName + " в†” " + rightName +
   '</div>' +
   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;">' +
     '<div style="padding:7px 8px;border-radius:8px;background:rgba(30,41,59,0.8);border-top:2px solid #38bdf8;">' +
@@ -2987,7 +2987,7 @@ topRow.style.cssText = "display:flex;align-items:center;justify-content:space-be
 
 const toggleBtn = document.createElement("button");
 toggleBtn.type = "button";
-toggleBtn.textContent = "⚖️ Solishtirma tahlil";
+toggleBtn.textContent = "вљ–пёЏ Solishtirma tahlil";
 toggleBtn.style.cssText =
   "padding:5px 10px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:700;" +
   "background:#0284c7;color:#ffffff;";
@@ -3062,7 +3062,7 @@ let eraIdx = 0;
 function activeObjectLabel() {
 const insideTitle = document.getElementById("museumInsideTitle");
 if (insideTitle && insideTitle.textContent.trim()) {
-  return insideTitle.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+  return insideTitle.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
 }
 if (typeof currentSelection !== "undefined" && currentSelection && currentSelection.name) {
   return String(currentSelection.name).trim();
@@ -3075,7 +3075,7 @@ function renderEraCard(box, idx) {
 const item = eras[idx] || eras[0];
 const obj = activeObjectLabel();
 box.innerHTML =
-  '<div style="font-size:11px;font-weight:700;color:#fcd34d;">' + obj + ' • ' + item.label + '</div>' +
+  '<div style="font-size:11px;font-weight:700;color:#fcd34d;">' + obj + ' вЂў ' + item.label + '</div>' +
   '<div style="font-size:12px;font-weight:700;color:#f8fafc;margin-top:3px;">' + item.title + '</div>' +
   '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">' + item.note + '</div>';
 }
@@ -3095,7 +3095,7 @@ top.style.cssText = "display:flex;align-items:center;justify-content:space-betwe
 
 const toggle = document.createElement("button");
 toggle.type = "button";
-toggle.textContent = "⏳ Tarixiy qatlam";
+toggle.textContent = "вЏі Tarixiy qatlam";
 toggle.style.cssText =
   "padding:5px 10px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:700;" +
   "background:#d97706;color:#ffffff;";
@@ -3149,7 +3149,7 @@ let score = 0;
 function activePlace() {
 const insideTitle = document.getElementById("museumInsideTitle");
 if (insideTitle && insideTitle.textContent.trim()) {
-  return insideTitle.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+  return insideTitle.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
 }
 if (typeof currentSelection !== "undefined" && currentSelection && currentSelection.name) {
   return String(currentSelection.name).trim();
@@ -3248,7 +3248,7 @@ box.style.cssText =
 
 const btn = document.createElement("button");
 btn.type = "button";
-btn.textContent = "🧠 Mini-GID tekshiruvi";
+btn.textContent = "рџ§  Mini-GID tekshiruvi";
 btn.style.cssText =
   "padding:5px 10px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:700;" +
   "background:#16a34a;color:#ffffff;";
@@ -3297,17 +3297,17 @@ ensureMiniQuiz();
 
   const eras = [
     {
-      label: "1. Bosqich — Asos solinishi",
+      label: "1. Bosqich вЂ” Asos solinishi",
       title: "Dastlabki barpo etilish va makon shakllanishi",
       note: "Obyektning ilk tarixiy poydevori, geografik o'rni va dastlabki vazifasi."
     },
     {
-      label: "2. Bosqich — Muzey / Maskon",
+      label: "2. Bosqich вЂ” Muzey / Maskon",
       title: "Madaniy, ilmiy yoki ziyorat markazi sifatida shakllanishi",
       note: "To'plamlar, me'moriy bezaklar yoki tarixiy an'analarning boyib borishi."
     },
     {
-      label: "3. Bosqich — Bugungi holat",
+      label: "3. Bosqich вЂ” Bugungi holat",
       title: "Zamonaviy muhofaza, tadqiq va raqamli gid talqini",
       note: "Bugungi kunda saqlanish holati, tashrifchilar uchun ahamiyati va tahliliy o'rni."
     }
@@ -3316,7 +3316,7 @@ ensureMiniQuiz();
   function getPlace() {
     const insideTitle = document.getElementById("museumInsideTitle");
     if (insideTitle && insideTitle.textContent.trim()) {
-      return insideTitle.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+      return insideTitle.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
     }
     if (typeof currentSelection !== "undefined" && currentSelection && currentSelection.name) {
       return String(currentSelection.name).trim();
@@ -3346,7 +3346,7 @@ ensureMiniQuiz();
       [p3 + " daq", "3. Xulosa va savol-javob", "Asosiy xulosalarni umumlashtirish va gid muloqoti."]
     ];
     target.innerHTML =
-      '<div style="font-size:12px;font-weight:700;color:#fde68a;margin-bottom:6px;">' + place + " • " + mins + " daqiqalik marshrut</div>" +
+      '<div style="font-size:12px;font-weight:700;color:#fde68a;margin-bottom:6px;">' + place + " вЂў " + mins + " daqiqalik marshrut</div>" +
       items.map((it) =>
         '<div style="padding:6px 8px;margin-bottom:5px;border-radius:7px;background:rgba(30,41,59,0.85);border-left:3px solid #f59e0b;">' +
           '<div style="font-size:11px;font-weight:700;color:#f8fafc;">' + it[1] + ' <span style="color:#fbbf24;">(' + it[0] + ')</span></div>' +
@@ -3357,7 +3357,7 @@ ensureMiniQuiz();
 
   function renderCompare(target, leftName, rightName) {
     target.innerHTML =
-      '<div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:6px;">' + leftName + " ↔ " + rightName + '</div>' +
+      '<div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:6px;">' + leftName + " в†” " + rightName + '</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;">' +
         '<div style="padding:6px 8px;border-radius:7px;background:rgba(30,41,59,0.85);border-top:2px solid #38bdf8;">' +
           '<div style="font-weight:700;color:#f8fafc;">A: ' + leftName + '</div>' +
@@ -3373,7 +3373,7 @@ ensureMiniQuiz();
   function renderEra(target, place, idx) {
     const e = eras[idx] || eras[0];
     target.innerHTML =
-      '<div style="font-size:11px;font-weight:700;color:#fcd34d;">' + place + " • " + e.label + '</div>' +
+      '<div style="font-size:11px;font-weight:700;color:#fcd34d;">' + place + " вЂў " + e.label + '</div>' +
       '<div style="font-size:12px;font-weight:700;color:#f8fafc;margin-top:3px;">' + e.title + '</div>' +
       '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">' + e.note + '</div>';
   }
@@ -3470,10 +3470,10 @@ ensureMiniQuiz();
       return btn;
     }
 
-    const btnRoute = makeTabBtn("🧭 Marshrut", "#d97706");
-    const btnCompare = makeTabBtn("⚖️ Solishtirma", "#0284c7");
-    const btnEra = makeTabBtn("⏳ Davr", "#7c3aed");
-    const btnQuiz = makeTabBtn("🧠 Tekshiruv", "#16a34a");
+    const btnRoute = makeTabBtn("рџ§­ Marshrut", "#d97706");
+    const btnCompare = makeTabBtn("вљ–пёЏ Solishtirma", "#0284c7");
+    const btnEra = makeTabBtn("вЏі Davr", "#7c3aed");
+    const btnQuiz = makeTabBtn("рџ§  Tekshiruv", "#16a34a");
 
     btnRoute.addEventListener("click", () => {
       toggleTab("route", () => {
@@ -3625,7 +3625,7 @@ ensureMiniQuiz();
     }
     const insideTitle = document.getElementById("museumInsideTitle");
     if (insideTitle && insideTitle.textContent.trim()) {
-      return insideTitle.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+      return insideTitle.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
     }
     return "Dunyo xalqlari";
   }
@@ -3875,7 +3875,7 @@ ensureMiniQuiz();
       }
       const insideTitle = document.getElementById("museumInsideTitle");
       if (insideTitle && insideTitle.textContent.trim()) {
-        return insideTitle.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+        return insideTitle.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
       }
     } catch (_) {}
     return "World heritage culture";
@@ -3911,7 +3911,7 @@ ensureMiniQuiz();
 
     items.unshift({
       source: "BBC News (Jonli qidiruv)",
-      title: "BBC News'da «" + cleanQ + "» bo'yicha so'nggi xabarlar",
+      title: "BBC News'da В«" + cleanQ + "В» bo'yicha so'nggi xabarlar",
       summary: "BBC global tahririyatining shu hudud, madaniyat va tarixga oid eng so'nggi maqola hamda reportajlarini ochish.",
       url: "https://www.bbc.co.uk/search?q=" + encodeURIComponent(cleanQ)
     });
@@ -3954,7 +3954,7 @@ ensureMiniQuiz();
           '<div style="font-size:9px;font-weight:700;color:#f87171;text-transform:uppercase;">' + art.source + '</div>' +
           '<a href="' + art.url + '" target="_blank" rel="noopener noreferrer" ' +
           'style="display:block;font-size:11px;font-weight:700;color:#f8fafc;text-decoration:none;margin:2px 0;">' +
-            art.title + ' ↗' +
+            art.title + ' в†—' +
           '</a>' +
           '<div style="font-size:10px;color:#cbd5e1;line-height:1.35;">' + art.summary + '</div>' +
         '</div>'
@@ -4192,8 +4192,8 @@ ensureMiniQuiz();
       "</div>" +
       '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">' + regionBtnsHtml + "</div>" +
       '<div style="display:flex;gap:5px;margin-bottom:6px;">' +
-        '<button type="button" id="araEthnoSpeak68" style="padding:3px 8px;border-radius:6px;border:none;background:#ec4899;color:#fff;font-size:10px;font-weight:700;cursor:pointer;">🔊 Ovozda aytish</button>' +
-        '<button type="button" id="araEthnoStop68" style="padding:3px 8px;border-radius:6px;border:1px solid rgba(248,113,113,0.6);background:#334155;color:#fecaca;font-size:10px;font-weight:700;cursor:pointer;">⏹️ To\'xtatish</button>' +
+        '<button type="button" id="araEthnoSpeak68" style="padding:3px 8px;border-radius:6px;border:none;background:#ec4899;color:#fff;font-size:10px;font-weight:700;cursor:pointer;">рџ”Љ Ovozda aytish</button>' +
+        '<button type="button" id="araEthnoStop68" style="padding:3px 8px;border-radius:6px;border:1px solid rgba(248,113,113,0.6);background:#334155;color:#fecaca;font-size:10px;font-weight:700;cursor:pointer;">вЏ№пёЏ To\'xtatish</button>' +
       "</div>" +
       '<div style="padding:6px 8px;margin-bottom:6px;border-radius:7px;background:rgba(30,41,59,0.88);border-left:3px solid #ec4899;font-size:10px;line-height:1.4;">' +
         '<div style="color:#fbcfe8;font-weight:700;margin-bottom:2px;">Asosiy xalqlar: ' + region.peoples + "</div>" +
@@ -4378,7 +4378,7 @@ let selectedVideoIndex = 0;
 function normalizeText(str) {
 return String(str || "")
   .toLowerCase()
-  .replace(/['’ʻ`]/g, "")
+  .replace(/['вЂ™К»`]/g, "")
   .trim();
 }
 
@@ -4443,7 +4443,7 @@ const resultOptions = safeList
 
 panel.innerHTML =
   '<div style="font-size:12px;font-weight:700;color:#7dd3fc;margin-bottom:4px;">' +
-    "Etnik video baza (jami " + ETHNO_54_VIDEOS.length + " ta) — moslari: " + safeList.length + " ta" +
+    "Etnik video baza (jami " + ETHNO_54_VIDEOS.length + " ta) вЂ” moslari: " + safeList.length + " ta" +
   "</div>" +
   '<input id="araEthnoFilterInput69" type="text" value="' + searchFilterText.replace(/"/g, "&quot;") + '" ' +
   'placeholder="Xalq, mintaqa yoki mavzu filtrlang (masalan: o\'zbek, tuareg, yapon)..." ' +
@@ -4593,7 +4593,7 @@ let activeTopicQuery = "";
 let activeVidIndex = 0;
 
 function normStr(v) {
-return String(v || "").toLowerCase().replace(/['’ʻ`"]/g, "").trim();
+return String(v || "").toLowerCase().replace(/['вЂ™К»`"]/g, "").trim();
 }
 
 function getActiveLocation() {
@@ -4603,7 +4603,7 @@ try {
   }
   const inside = document.getElementById("museumInsideTitle");
   if (inside && inside.textContent.trim()) {
-    return inside.textContent.replace(/\s*—\s*Ko'rinish va ma'lumot$/i, "").trim();
+    return inside.textContent.replace(/\s*вЂ”\s*Ko'rinish va ma'lumot$/i, "").trim();
   }
 } catch (_) {}
 return "";
@@ -4799,4 +4799,16 @@ if (typeof window.AraGidSetXalqCountry === "function") {
   window.AraGidSetXalqCountry(lat, lon, null, false);
 }
 }, true);
+})();
+
+(() => {
+if (!window.AraGidDinoQuiz) return;
+const origAlert = window.alert;
+window.addEventListener("keydown", (e) => {
+if (window.AraGidDinoQuiz.isPaused() && (e.code === "Space" || e.key === "ArrowUp" || e.key === " ")) {
+  e.preventDefault();
+  e.stopPropagation();
+}
+}, true);
+window.AraGidDinoQuiz.origAlert = origAlert;
 })();

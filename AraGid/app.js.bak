@@ -1,4 +1,4 @@
-﻿const PLACES_DATA = [
+const PLACES_DATA = [
   // Ziyoratgohlar va muqaddas manzillar
   {
     name: "Makka (Al-Masjid al-Haram)",
@@ -4780,4 +4780,23 @@ document.addEventListener("DOMContentLoaded", startSafeSync, { once: true });
 } else {
 startSafeSync();
 }
+})();
+
+;(function () {
+if (window.__AraGidXalqHookInstalled) return;
+window.__AraGidXalqHookInstalled = true;
+document.addEventListener("click", function (e) {
+if (e.target.closest("#aragid-xalqlar-modal, #aragid-bbc-green-panel, #aragid-gate, button, a, input")) return;
+const canvas = e.target.closest("canvas");
+if (!canvas) return;
+const rect = canvas.getBoundingClientRect();
+if (rect.width < 100 || rect.height < 100) return;
+const nx = (e.clientX - rect.left) / rect.width;
+const ny = (e.clientY - rect.top) / rect.height;
+const lon = nx * 360 - 180;
+const lat = 90 - ny * 180;
+if (typeof window.AraGidSetXalqCountry === "function") {
+  window.AraGidSetXalqCountry(lat, lon, null, false);
+}
+}, true);
 })();

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
@@ -94,11 +94,11 @@
 
 <div id="araKidBar">
   <button id="openKidZoneBtn" type="button" style="background:#16a34a;color:#fff;border:none;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);">
-    O'yinlar (16-)
+    O'yinlar (16+)
   </button>
 </div>
 
-<div id="araKidProfileModal" style="display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(5,10,25,.88);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:14px;">
+<div id="araKidProfileModal" style="display:none !important;">
   <div style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;max-width:400px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);">
     <h3 style="margin:0 0 12px 0;font-size:16px;">Kirish ma'lumotlari</h3>
     <label style="display:block;font-size:13px;margin-bottom:6px;color:#cbd5e1;">Yoshingiz:</label>
@@ -198,9 +198,9 @@
       return false;
     }
     profileModal.style.display = "none";
-    kidBar.style.display = p.age < 16 ? "flex" : "none";
-    if (p.age >= 16) modal.style.display = "none";
-    return p.age < 16;
+    kidBar.style.display = "flex";
+    modal.style.display = "none";
+    return true;
   }
 
   saveProfileBtn.addEventListener("click", () => {
@@ -238,6 +238,7 @@
     runner = { x: 64, y: groundY, vy: 0, w: 38, h: 38, grounded: true };
     meteor = { x: 560, y: 186, w: 24, h: 28, speed: 8.4 };
     scoreEl.textContent = "0";
+      if (window.AraGidDinoQuiz) { window.AraGidDinoQuiz.reset(); window.AraGidDinoQuiz._checkedHit = false; }
     if (plingBadge) plingBadge.textContent = "";
   }
 
@@ -361,6 +362,7 @@
         meteor.x = canvas.width + 45 + Math.random() * 120;
         meteor.speed = Math.min(14, meteor.speed + 0.35);
         score += 1;
+      if (window.AraGidDinoQuiz) window.AraGidDinoQuiz.obstaclePassed();
         scoreEl.textContent = String(score);
         if (score > 0 && score % 10 === 0) playPlingSound();
       }
@@ -407,6 +409,7 @@
       ctx.font = "bold 16px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("To'qnashuv! Qayta o'ynash uchun bosing", canvas.width / 2, 115);
+      if (window.AraGidDinoQuiz && !window.AraGidDinoQuiz._checkedHit) { window.AraGidDinoQuiz._checkedHit = true; window.AraGidDinoQuiz.obstacleHit(); }
       ctx.textAlign = "start";
     }
     animId = requestAnimationFrame(loop);
@@ -437,5 +440,63 @@
   © 2026 Ara Gid — Abdulaziz Axmedov
 </footer>
 <!-- /AraGid Footer Copyright -->
+<script src="./ara-gid-dino-quiz.js"></script>
+<script id="aragid_kill_email_gate">
+(() => {
+try {
+localStorage.setItem("aragid_user_age", "22");
+localStorage.setItem("aragid_user_gender", "other");
+localStorage.setItem("aragid_logged_in", "true");
+localStorage.setItem("aragid_auth", "true");
+localStorage.setItem("aragid_profile_done", "true");
+} catch (e) {}
+
+function purgeEmailGate() {
+const keys = [
+  "aragid'ga kirish",
+  "davom etish uchun akkaunt tanlang",
+  "email / profil orqali kirish",
+  "email orqali kirish"
+];
+
+document.querySelectorAll("div, section, dialog, aside, form, modal").forEach((el) => {
+  if (!el || el.id === "globeMap" || el.id === "aragid_kill_email_gate") return;
+  const txt = (el.innerText || "").trim().toLowerCase();
+  if (txt && txt.length < 450 && keys.some((k) => txt.includes(k))) {
+    const target = el.closest('[role="dialog"], [class*="modal"], [class*="overlay"], [class*="gate"], [class*="auth"]') || el;
+    if (target && target !== document.body && target !== document.documentElement) {
+      target.remove();
+    }
+  }
+});
+}
+
+purgeEmailGate();
+document.addEventListener("DOMContentLoaded", purgeEmailGate);
+window.addEventListener("load", purgeEmailGate);
+
+const observer = new MutationObserver(() => purgeEmailGate());
+observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<script src="./aragid-ui.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
